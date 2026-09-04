@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Rincon Software crea soluciones digitales a medida para personas y negocios.">
+    <title>Rincón Software | Convertimos tus ideas en soluciones</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --ink: #17252b;
+            --muted: #66777b;
+            --paper: #f7f8f3;
+            --line: #dfe7df;
+            --coral: #f26b4f;
+            --coral-dark: #d9543b;
+            --mint: #cfe9dd;
+            --sage: #e7f1e9;
+            --yellow: #f5d98b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0;
+        }
+
+        .navbar {
+            background: rgba(247, 248, 243, .92);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            background: var(--coral);
+            color: #fff;
+            border-radius: 10px 10px 10px 2px;
+            font-size: 1.15rem;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: var(--coral-dark);
+        }
+
+        .btn {
+            border-radius: 7px;
+            padding: .82rem 1.2rem;
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+
+        .btn-coral {
+            background: var(--coral);
+            border-color: var(--coral);
+            color: #fff;
+        }
+
+        .btn-coral:hover {
+            background: var(--coral-dark);
+            border-color: var(--coral-dark);
+            color: #fff;
+        }
+
+        .btn-outline-ink {
+            border: 1px solid var(--ink);
+            color: var(--ink);
+        }
+
+        .btn-outline-ink:hover {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .eyebrow {
+            color: var(--coral-dark);
+            font-size: .74rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .display-title {
+            font-size: clamp(2.8rem, 6vw, 5.7rem);
+            line-height: .98;
+            letter-spacing: -.075em;
+            font-weight: 800;
+            max-width: 850px;
+        }
+
+        .hero {
+            padding: 8.3rem 0 5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy p {
+            max-width: 600px;
+            color: var(--muted);
+            font-size: 1.12rem;
+            line-height: 1.75;
+        }
+
+        .hero-stage {
+            min-height: 390px;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .hero-stage::before {
+            content: '';
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            right: 5%;
+            top: 5%;
+            background: var(--mint);
+            border-radius: 48% 52% 45% 55%;
+            transform: rotate(-18deg);
+        }
+
+        .blueprint {
+            position: absolute;
+            right: 2%;
+            top: 17%;
+            width: min(450px, 94%);
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 25px 70px rgba(23, 37, 43, .12);
+            transform: rotate(3deg);
+            overflow: hidden;
+        }
+
+        .blueprint-top {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--line);
+        }
+
+        .blueprint-body {
+            display: grid;
+            grid-template-columns: 105px 1fr;
+            min-height: 275px;
+        }
+
+        .side {
+            padding: 21px 13px;
+            background: #f5f8f5;
+            border-right: 1px solid var(--line);
+        }
+
+        .side-line {
+            height: 8px;
+            border-radius: 2px;
+            background: #d6e2d8;
+            margin-bottom: 15px;
+        }
+
+        .side-line.active {
+            width: 80%;
+            background: var(--coral);
+        }
+
+        .canvas {
+            padding: 22px;
+        }
+
+        .canvas-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .bar {
+            height: 7px;
+            border-radius: 4px;
+            background: var(--ink);
+            width: 38%;
+        }
+
+        .bar.small {
+            width: 20%;
+            background: var(--line);
+        }
+
+        .chart {
+            height: 105px;
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 22px;
+        }
+
+        .chart i {
+            display: block;
+            width: 12%;
+            background: var(--mint);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .chart i:nth-child(2),
+        .chart i:nth-child(5) {
+            background: var(--coral);
+        }
+
+        .chart i:nth-child(1) {
+            height: 40%;
+        }
+
+        .chart i:nth-child(2) {
+            height: 72%;
+        }
+
+        .chart i:nth-child(3) {
+            height: 52%;
+        }
+
+        .chart i:nth-child(4) {
+            height: 88%;
+        }
+
+        .chart i:nth-child(5) {
+            height: 68%;
+        }
+
+        .chart i:nth-child(6) {
+            height: 100%;
+        }
+
+        .stat-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .stat {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 11px;
+            flex: 1;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.25rem;
+        }
+
+        .stat small {
+            color: var(--muted);
+            font-size: .64rem;
+        }
+
+        .floating-note {
+            position: absolute;
+            left: 0;
+            bottom: 6%;
+            background: var(--yellow);
+            padding: 15px 17px;
+            border-radius: 7px;
+            box-shadow: 0 14px 30px rgba(23, 37, 43, .1);
+            transform: rotate(-5deg);
+            font-size: .76rem;
+            font-weight: 800;
+        }
+
+        .section-pad {
+            padding: 6.5rem 0;
+        }
+
+        .section-intro {
+            max-width: 690px;
+        }
+
+        .section-intro h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            letter-spacing: -.06em;
+            line-height: 1.05;
+            font-weight: 800;
+        }
+
+        .section-intro p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .soft-band {
+            background: var(--sage);
+        }
+
+        .solution-card {
+            height: 100%;
+            padding: 1.5rem;
+            border-top: 2px solid var(--ink);
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--coral);
+        }
+
+        .solution-card i {
+            color: var(--coral);
+            font-size: 1.6rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1rem;
+            margin: 1.25rem 0 .45rem;
+            font-weight: 800;
+        }
+
+        .solution-card p,
+        .benefit p {
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.7;
+        }
+
+        .story-line {
+            border-left: 2px solid var(--coral);
+            padding-left: 2rem;
+        }
+
+        .story-line p {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .benefit {
+            border-top: 1px solid var(--line);
+            padding: 1.35rem 0;
+        }
+
+        .benefit h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: .4rem;
+        }
+
+        .benefit h3 span {
+            color: var(--coral);
+            font-family: 'DM Mono', monospace;
+            margin-right: .7rem;
+            font-weight: 400;
+        }
+
+        .step {
+            border-top: 1px solid rgba(23, 37, 43, .2);
+            padding-top: 1.5rem;
+            height: 100%;
+        }
+
+        .step-number {
+            color: var(--coral-dark);
+            font: 500 1rem 'DM Mono', monospace;
+        }
+
+        .step h3 {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin: 1.8rem 0 .6rem;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.75;
+        }
+
+        .cta-band {
+            background: var(--ink);
+            color: #fff;
+            padding: 5.5rem 0;
+        }
+
+        .cta-band h2 {
+            max-width: 720px;
+            font-size: clamp(2.2rem, 5vw, 4.5rem);
+            letter-spacing: -.07em;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .cta-band p {
+            color: #adbdbe;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .contact {
+            background: #fff;
+            border-top: 1px solid var(--line);
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: .82rem .9rem;
+            background: var(--paper);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(242, 107, 79, .14);
+            background: #fff;
+        }
+
+        .form-label {
+            font-size: .78rem;
+            font-weight: 800;
+            margin-bottom: .45rem;
+        }
+
+        footer {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        footer a {
+            color: #adbdbe;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 991px) {
+            .hero {
+                padding-top: 6.5rem;
+            }
+
+            .hero-stage {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .hero-stage {
+                min-height: 310px;
+            }
+
+            .blueprint {
+                right: -7%;
+                width: 108%;
+            }
+
+            .blueprint-body {
+                grid-template-columns: 78px 1fr;
+            }
+
+            .canvas {
+                padding: 15px;
+            }
+
+            .floating-note {
+                left: 2%;
+                bottom: 1%;
+            }
+
+            .section-pad {
+                padding: 4.5rem 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-copy {
+                animation: rise .7s ease both;
+            }
+
+            .hero-stage {
+                animation: rise .8s .15s ease both;
+            }
+
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(18px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top border-bottom border-light-subtle" aria-label="Navegación principal">
+        <div class="container py-2">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio"><span class="brand-mark"><i
+                        class="bi bi-braces"></i></span><span class="brand-name">Rincón Software</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#soluciones">Soluciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#proceso">Cómo trabajamos</a></li>
+                    <li class="nav-item"><a class="btn btn-coral ms-lg-2" href="#contacto">Solicita una consulta</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7 hero-copy">
+                        <div class="eyebrow mono mb-4">Software con sentido práctico</div>
+                        <h1 class="display-title mb-4">Convertimos tus ideas en soluciones de software<span
+                                style="color: var(--coral);">.</span></h1>
+                        <p class="mb-4">Desarrollamos herramientas digitales a medida para ayudarte a resolver
+                            problemas, mejorar procesos y hacer crecer tu proyecto.</p>
+                        <a class="btn btn-coral" href="#contacto">Solicitar una consulta gratuita <i
+                                class="bi bi-arrow-up-right ms-2"></i></a>
+                    </div>
+                    <div class="col-lg-5 hero-stage" aria-label="Vista previa de un panel digital">
+                        <div class="blueprint">
+                            <div class="blueprint-top">
+                                <div class="dots"><span></span><span></span><span></span></div><span class="mono"
+                                    style="font-size:.62rem;color:var(--muted);">PROJECT / 01</span>
+                            </div>
+                            <div class="blueprint-body">
+                                <div class="side">
+                                    <div class="side-line active"></div>
+                                    <div class="side-line"></div>
+                                    <div class="side-line"></div>
+                                    <div class="side-line" style="width:60%;"></div>
+                                </div>
+                                <div class="canvas">
+                                    <div class="canvas-head">
+                                        <div class="bar"></div>
+                                        <div class="bar small"></div>
+                                    </div>
+                                    <div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                                    <div class="stat-row">
+                                        <div class="stat"><strong>+42%</strong><small>eficiencia</small></div>
+                                        <div class="stat"><strong>8.4</strong><small>tiempo ahorrado</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-note"><i class="bi bi-check2-circle me-2"></i>Idea lista para crecer</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad soft-band" id="soluciones">
+            <div class="container">
+                <div class="section-intro mb-5">
+                    <div class="eyebrow mono mb-3">Un punto de partida claro</div>
+                    <h2>¿Tienes una idea, una tarea repetitiva o un problema informático?</h2>
+                    <p class="mt-4">Creamos software práctico, moderno y adaptado a tus necesidades. Cada persona y
+                        negocio tiene desafíos diferentes: diseñamos soluciones personalizadas, fáciles de usar y
+                        preparadas para acompañarte a largo plazo.</p>
+                </div>
+                <div class="row g-0 border-top border-dark-subtle">
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-window-stack"></i>
+                            <h3>Aplicaciones web y móviles</h3>
+                            <p>Experiencias digitales accesibles desde cualquier lugar.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-kanban"></i>
+                            <h3>Sistemas de gestión</h3>
+                            <p>Ordena la información y trabaja con más claridad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-arrow-repeat"></i>
+                            <h3>Automatizaciones</h3>
+                            <p>Deja que la tecnología se encargue de lo repetitivo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-people"></i>
+                            <h3>Plataformas para equipos</h3>
+                            <p>Conecta clientes, colaboradores y operaciones.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-bag-check"></i>
+                            <h3>Tiendas y catálogos</h3>
+                            <p>Presenta y vende tus productos de forma sencilla.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-link-45deg"></i>
+                            <h3>Integraciones</h3>
+                            <p>Haz que tus herramientas trabajen juntas.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-bar-chart-line"></i>
+                            <h3>Paneles y reportes</h3>
+                            <p>Convierte tus datos en decisiones accionables.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="solution-card"><i class="bi bi-lightbulb"></i>
+                            <h3>Prototipos</h3>
+                            <p>Valida nuevas ideas antes de dar el siguiente paso.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad" id="historia">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="eyebrow mono mb-3">Nuestra historia</div>
+                        <h2 class="section-intro"
+                            style="font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.06em;line-height:1.05;font-weight:800;">
+                            La tecnología debería facilitar la vida, no complicarla.</h2>
+                    </div>
+                    <div class="col-lg-6 offset-lg-1 story-line">
+                        <p>Nacimos con el objetivo de acercar el desarrollo de software a todas las personas que tienen
+                            una idea o necesitan una solución informática, pero no saben por dónde empezar.</p>
+                        <p>Escuchamos cada proyecto, analizamos sus necesidades y transformamos sus objetivos en
+                            productos digitales claros, útiles y funcionales.</p>
+                        <p class="mb-0">No ofrecemos soluciones genéricas. Trabajamos para comprender el problema real y
+                            crear una herramienta que aporte valor desde el primer día.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad soft-band">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-4">
+                        <div class="eyebrow mono mb-3">Por qué elegirnos</div>
+                        <h2 class="section-intro"
+                            style="font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.06em;line-height:1.05;font-weight:800;">
+                            Hecho para que avances.</h2>
+                    </div>
+                    <div class="col-lg-7 offset-lg-1">
+                        <div class="benefit">
+                            <h3><span>01</span>Soluciones a medida</h3>
+                            <p class="mb-0">Creamos el software según tus objetivos, procesos y presupuesto.</p>
+                        </div>
+                        <div class="benefit">
+                            <h3><span>02</span>Comunicación clara</h3>
+                            <p class="mb-0">Te explicamos cada etapa con un lenguaje sencillo, sin tecnicismos
+                                innecesarios.</p>
+                        </div>
+                        <div class="benefit">
+                            <h3><span>03</span>Ahorro de tiempo</h3>
+                            <p class="mb-0">Automatizamos tareas repetitivas para que puedas concentrarte en lo
+                                importante.</p>
+                        </div>
+                        <div class="benefit">
+                            <h3><span>04</span>Tecnología escalable</h3>
+                            <p class="mb-0">Construimos soluciones que pueden crecer junto con tus necesidades.</p>
+                        </div>
+                        <div class="benefit">
+                            <h3><span>05</span>Acompañamiento personalizado</h3>
+                            <p class="mb-0">Te ayudamos desde la idea inicial hasta la puesta en marcha y las mejoras
+                                posteriores.</p>
+                        </div>
+                        <div class="benefit">
+                            <h3><span>06</span>Enfoque práctico</h3>
+                            <p class="mb-0">Priorizamos funcionalidades útiles y alineadas con tus objetivos reales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad" id="proceso">
+            <div class="container">
+                <div class="section-intro mb-5">
+                    <div class="eyebrow mono mb-3">El proceso</div>
+                    <h2>De la primera conversación a una herramienta que funciona.</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md">
+                        <div class="step">
+                            <div class="step-number">01 / 05</div>
+                            <h3>Escuchamos tu idea</h3>
+                            <p>Cuéntanos qué necesitas, qué problema quieres resolver o qué proceso deseas mejorar.</p>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="step">
+                            <div class="step-number">02 / 05</div>
+                            <h3>Analizamos la solución</h3>
+                            <p>Evaluamos tus objetivos y te proponemos una estrategia clara y realista.</p>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="step">
+                            <div class="step-number">03 / 05</div>
+                            <h3>Diseñamos y desarrollamos</h3>
+                            <p>Construimos una solución intuitiva, segura y enfocada en la experiencia.</p>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="step">
+                            <div class="step-number">04 / 05</div>
+                            <h3>Probamos y ajustamos</h3>
+                            <p>Revisamos el funcionamiento e incorporamos tus comentarios.</p>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="step">
+                            <div class="step-number">05 / 05</div>
+                            <h3>Te acompañamos</h3>
+                            <p>Seguimos disponibles para ayudarte con mejoras y mantenimiento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div class="container">
+                <div class="row align-items-end g-4">
+                    <div class="col-lg-8">
+                        <div class="eyebrow mono mb-3" style="color:var(--yellow);">Sin tecnicismos innecesarios</div>
+                        <h2>No necesitas saber de tecnología.</h2>
+                        <p class="mt-4 mb-0">Solo necesitas explicar qué quieres lograr. Tú tienes el problema o la
+                            idea. Nosotros desarrollamos la herramienta.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end"><a class="btn btn-coral" href="#contacto">Quiero contar mi idea <i
+                                class="bi bi-arrow-up-right ms-2"></i></a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad contact" id="contacto">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="eyebrow mono mb-3">Hablemos</div>
+                        <h2 class="section-intro"
+                            style="font-size:clamp(2.2rem,4vw,3.7rem);letter-spacing:-.06em;line-height:1.05;font-weight:800;">
+                            Cuéntanos qué necesitas.</h2>
+                        <p class="mt-4" style="color:var(--muted);line-height:1.8;max-width:410px;">Te responderemos
+                            para conocer mejor tu proyecto y orientarte sobre los próximos pasos, sin compromiso.</p><a
+                            class="btn btn-outline-ink mt-3" href="mailto:hola@rinconsoftware.com">Solicitar
+                            asesoramiento <i class="bi bi-envelope ms-2"></i></a>
+                    </div>
+                    <div class="col-lg-6 offset-lg-1">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6"><label class="form-label" for="nombre">Nombre</label><input
+                                        class="form-control" id="nombre" type="text" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="col-md-6"><label class="form-label" for="correo">Correo
+                                        electrónico</label><input class="form-control" id="correo" type="email"
+                                        placeholder="tu@email.com" required></div>
+                                <div class="col-md-6"><label class="form-label" for="telefono">Teléfono <span
+                                            class="fw-normal text-secondary">(opcional)</span></label><input
+                                        class="form-control" id="telefono" type="tel" placeholder="+54 000 000 0000">
+                                </div>
+                                <div class="col-md-6"><label class="form-label" for="tipo">¿Qué solución
+                                        buscas?</label><select class="form-select" id="tipo">
+                                        <option selected>Selecciona una opción</option>
+                                        <option>Aplicación web o móvil</option>
+                                        <option>Automatización</option>
+                                        <option>Sistema de gestión</option>
+                                        <option>Otra solución</option>
+                                    </select></div>
+                                <div class="col-12"><label class="form-label" for="mensaje">Describe brevemente tu idea
+                                        o problema</label><textarea class="form-control" id="mensaje" rows="4"
+                                        placeholder="Cuéntanos qué quieres lograr..."></textarea></div>
+                                <div class="col-12"><button class="btn btn-coral" type="submit">Enviar consulta <i
+                                            class="bi bi-send ms-2"></i></button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><a
+                class="d-flex align-items-center gap-2 text-white" href="#inicio"><span class="brand-mark"><i
+                        class="bi bi-braces"></i></span><span class="brand-name">Rincón Software</span></a>
+            <div class="mono" style="font-size:.7rem;color:#adbdbe;">IDEAS CLARAS / SOFTWARE ÚTIL / 2026</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
