@@ -6,5 +6,5 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "80:80"
+      - "3001:80"  # Acceso directo en puerto 3000
     restart: unless-stopped
