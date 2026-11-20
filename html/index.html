@@ -18,35 +18,61 @@
 
     <style>
         :root {
-            --ink: #17252b;
-            --muted: #66777b;
+            --ink: #14252b;
+            --muted: #53666b;
             --paper: #f7f8f3;
-            --line: #dfe7df;
-            --coral: #f26b4f;
-            --coral-dark: #d9543b;
-            --mint: #cfe9dd;
+            --surface: #ffffff;
+            --line: #d8e2dc;
+            --coral: #b94731;
+            --coral-dark: #963526;
+            --mint: #d7ece1;
             --sage: #e7f1e9;
-            --yellow: #f5d98b;
+            --yellow: #f4d27d;
+            --font-body: 'Manrope', sans-serif;
+            --font-data: 'DM Mono', monospace;
+            --radius-sm: 5px;
+            --radius-md: 8px;
+            --nav-height: 78px;
         }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
         }
 
         body {
             background: var(--paper);
             color: var(--ink);
-            font-family: 'Manrope', sans-serif;
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        ::selection {
+            background: var(--yellow);
+            color: var(--ink);
         }
 
         .mono {
-            font-family: 'DM Mono', monospace;
+            font-family: var(--font-data);
             letter-spacing: 0;
+        }
+
+        .container {
+            max-width: 1180px;
         }
 
         .navbar {
             background: rgba(247, 248, 243, .92);
             backdrop-filter: blur(12px);
+            min-height: var(--nav-height);
+            box-shadow: 0 1px 0 rgba(23, 37, 43, .06);
         }
 
         .brand-mark {
@@ -56,7 +82,7 @@
             place-items: center;
             background: var(--coral);
             color: #fff;
-            border-radius: 10px 10px 10px 2px;
+            border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 2px;
             font-size: 1.15rem;
         }
 
@@ -65,10 +91,35 @@
             letter-spacing: -.04em;
         }
 
+        .navbar-toggler {
+            border-color: var(--line);
+            padding: .5rem .65rem;
+        }
+
+        .navbar-toggler-icon {
+            width: 1.15em;
+            height: 1.15em;
+            background-image: none;
+            border-top: 2px solid var(--ink);
+            border-bottom: 2px solid var(--ink);
+            position: relative;
+        }
+
+        .navbar-toggler-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            border-top: 2px solid var(--ink);
+            transform: translateY(-50%);
+        }
+
         .nav-link {
             color: var(--muted);
             font-size: .9rem;
             font-weight: 600;
+            transition: color .2s ease;
         }
 
         .nav-link:hover {
@@ -76,10 +127,15 @@
         }
 
         .btn {
-            border-radius: 7px;
+            border-radius: var(--radius-md);
             padding: .82rem 1.2rem;
             font-weight: 700;
             letter-spacing: -.01em;
+            transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
         }
 
         .btn-coral {
@@ -115,15 +171,31 @@
         .display-title {
             font-size: clamp(2.8rem, 6vw, 5.7rem);
             line-height: .98;
-            letter-spacing: -.075em;
+            letter-spacing: -.04em;
             font-weight: 800;
             max-width: 850px;
+            text-wrap: balance;
         }
 
         .hero {
-            padding: 8.3rem 0 5rem;
+            padding: calc(var(--nav-height) + 4.8rem) 0 4.5rem;
             overflow: hidden;
             position: relative;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            left: -74px;
+            bottom: 30px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            box-shadow: 0 0 0 18px rgba(223, 231, 223, .42), 0 0 0 36px rgba(223, 231, 223, .2);
+            pointer-events: none;
         }
 
         .hero-copy {
@@ -135,7 +207,7 @@
             max-width: 600px;
             color: var(--muted);
             font-size: 1.12rem;
-            line-height: 1.75;
+            line-height: 1.7;
         }
 
         .hero-stage {
@@ -161,7 +233,7 @@
             right: 2%;
             top: 17%;
             width: min(450px, 94%);
-            background: #fff;
+            background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 14px;
             box-shadow: 0 25px 70px rgba(23, 37, 43, .12);
@@ -326,9 +398,14 @@
 
         .section-intro h2 {
             font-size: clamp(2rem, 4vw, 3.5rem);
-            letter-spacing: -.06em;
+            letter-spacing: -.04em;
             line-height: 1.05;
             font-weight: 800;
+            text-wrap: balance;
+        }
+
+        h2.section-intro {
+            letter-spacing: -.04em !important;
         }
 
         .section-intro p {
@@ -344,12 +421,14 @@
             height: 100%;
             padding: 1.5rem;
             border-top: 2px solid var(--ink);
-            transition: transform .25s ease, border-color .25s ease;
+            transition: transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
         }
 
         .solution-card:hover {
             transform: translateY(-5px);
             border-color: var(--coral);
+            background: rgba(255, 255, 255, .66);
+            box-shadow: 0 16px 30px rgba(23, 37, 43, .07);
         }
 
         .solution-card i {
@@ -361,6 +440,7 @@
             font-size: 1rem;
             margin: 1.25rem 0 .45rem;
             font-weight: 800;
+            letter-spacing: -.02em;
         }
 
         .solution-card p,
@@ -393,7 +473,7 @@
 
         .benefit h3 span {
             color: var(--coral);
-            font-family: 'DM Mono', monospace;
+            font-family: var(--font-data);
             margin-right: .7rem;
             font-weight: 400;
         }
@@ -425,20 +505,36 @@
             background: var(--ink);
             color: #fff;
             padding: 5.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-band::before {
+            content: '→';
+            position: absolute;
+            right: 7%;
+            top: 50%;
+            color: rgba(245, 217, 139, .18);
+            font: 800 clamp(9rem, 22vw, 19rem)/.7 var(--font-body);
+            transform: translateY(-50%);
+            pointer-events: none;
         }
 
         .cta-band h2 {
             max-width: 720px;
             font-size: clamp(2.2rem, 5vw, 4.5rem);
-            letter-spacing: -.07em;
+            letter-spacing: -.04em;
             line-height: 1;
             font-weight: 800;
+            text-wrap: balance;
+            position: relative;
         }
 
         .cta-band p {
             color: #adbdbe;
             max-width: 500px;
             line-height: 1.8;
+            position: relative;
         }
 
         .contact {
@@ -449,7 +545,7 @@
         .form-control,
         .form-select {
             border: 1px solid var(--line);
-            border-radius: 5px;
+            border-radius: var(--radius-sm);
             padding: .82rem .9rem;
             background: var(--paper);
         }
@@ -457,8 +553,18 @@
         .form-control:focus,
         .form-select:focus {
             border-color: var(--coral);
-            box-shadow: 0 0 0 3px rgba(242, 107, 79, .14);
-            background: #fff;
+            box-shadow: 0 0 0 3px rgba(185, 71, 49, .16);
+            background: var(--surface);
+        }
+
+        .form-control::placeholder {
+            color: var(--muted);
+            opacity: 1;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 3px;
         }
 
         .form-label {
@@ -483,7 +589,7 @@
 
         @media (max-width: 991px) {
             .hero {
-                padding-top: 6.5rem;
+                padding-top: calc(var(--nav-height) + 3.8rem);
             }
 
             .hero-stage {
@@ -492,13 +598,23 @@
         }
 
         @media (max-width: 575px) {
+            :root {
+                --nav-height: 70px;
+            }
+
+            main .row {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
             .hero-stage {
                 min-height: 310px;
+                overflow: hidden;
             }
 
             .blueprint {
-                right: -7%;
-                width: 108%;
+                right: 0;
+                width: 100%;
             }
 
             .blueprint-body {
@@ -516,6 +632,20 @@
 
             .section-pad {
                 padding: 4.5rem 0;
+            }
+
+            .display-title {
+                font-size: clamp(2.7rem, 14vw, 4rem);
+            }
+
+            .hero-copy p {
+                font-size: 1rem;
+            }
+
+            .cta-band::before {
+                right: -12%;
+                top: 28%;
+                font-size: 10rem;
             }
         }
 
@@ -567,7 +697,6 @@
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-7 hero-copy">
-                        <div class="eyebrow mono mb-4">Software con sentido práctico</div>
                         <h1 class="display-title mb-4">Convertimos tus ideas en soluciones de software<span
                                 style="color: var(--coral);">.</span></h1>
                         <p class="mb-4">Desarrollamos herramientas digitales a medida para ayudarte a resolver
@@ -579,7 +708,7 @@
                         <div class="blueprint">
                             <div class="blueprint-top">
                                 <div class="dots"><span></span><span></span><span></span></div><span class="mono"
-                                    style="font-size:.62rem;color:var(--muted);">PROJECT / 01</span>
+                                    style="font-size:.7rem;color:var(--muted);">PROJECT / 01</span>
                             </div>
                             <div class="blueprint-body">
                                 <div class="side">
@@ -610,7 +739,6 @@
         <section class="section-pad soft-band" id="soluciones">
             <div class="container">
                 <div class="section-intro mb-5">
-                    <div class="eyebrow mono mb-3">Un punto de partida claro</div>
                     <h2>¿Tienes una idea, una tarea repetitiva o un problema informático?</h2>
                     <p class="mt-4">Creamos software práctico, moderno y adaptado a tus necesidades. Cada persona y
                         negocio tiene desafíos diferentes: diseñamos soluciones personalizadas, fáciles de usar y
@@ -673,7 +801,6 @@
             <div class="container">
                 <div class="row g-5">
                     <div class="col-lg-5">
-                        <div class="eyebrow mono mb-3">Nuestra historia</div>
                         <h2 class="section-intro"
                             style="font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.06em;line-height:1.05;font-weight:800;">
                             La tecnología debería facilitar la vida, no complicarla.</h2>
@@ -694,7 +821,6 @@
             <div class="container">
                 <div class="row g-5">
                     <div class="col-lg-4">
-                        <div class="eyebrow mono mb-3">Por qué elegirnos</div>
                         <h2 class="section-intro"
                             style="font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.06em;line-height:1.05;font-weight:800;">
                             Hecho para que avances.</h2>
@@ -735,7 +861,6 @@
         <section class="section-pad" id="proceso">
             <div class="container">
                 <div class="section-intro mb-5">
-                    <div class="eyebrow mono mb-3">El proceso</div>
                     <h2>De la primera conversación a una herramienta que funciona.</h2>
                 </div>
                 <div class="row g-4">
@@ -782,7 +907,6 @@
             <div class="container">
                 <div class="row align-items-end g-4">
                     <div class="col-lg-8">
-                        <div class="eyebrow mono mb-3" style="color:var(--yellow);">Sin tecnicismos innecesarios</div>
                         <h2>No necesitas saber de tecnología.</h2>
                         <p class="mt-4 mb-0">Solo necesitas explicar qué quieres lograr. Tú tienes el problema o la
                             idea. Nosotros desarrollamos la herramienta.</p>
@@ -797,7 +921,6 @@
             <div class="container">
                 <div class="row g-5">
                     <div class="col-lg-5">
-                        <div class="eyebrow mono mb-3">Hablemos</div>
                         <h2 class="section-intro"
                             style="font-size:clamp(2.2rem,4vw,3.7rem);letter-spacing:-.06em;line-height:1.05;font-weight:800;">
                             Cuéntanos qué necesitas.</h2>
