@@ -18,16 +18,17 @@
 
     <style>
         :root {
-            --ink: #14252b;
-            --muted: #53666b;
-            --paper: #f7f8f3;
+            --ink: #132b45;
+            --muted: #51677d;
+            --paper: #f5f9fd;
             --surface: #ffffff;
-            --line: #d8e2dc;
-            --coral: #b94731;
-            --coral-dark: #963526;
-            --mint: #d7ece1;
-            --sage: #e7f1e9;
-            --yellow: #f4d27d;
+            --line: #d6e4f1;
+            --control-line: #7b91a8;
+            --accent: #1d5fbf;
+            --accent-strong: #174a96;
+            --cyan: #0b87a8;
+            --cyan-soft: #dff4fa;
+            --blue-soft: #eaf3fc;
             --font-body: 'Manrope', sans-serif;
             --font-data: 'DM Mono', monospace;
             --radius-sm: 5px;
@@ -55,7 +56,7 @@
         }
 
         ::selection {
-            background: var(--yellow);
+            background: var(--cyan-soft);
             color: var(--ink);
         }
 
@@ -69,10 +70,10 @@
         }
 
         .navbar {
-            background: rgba(247, 248, 243, .92);
+            background: rgba(245, 249, 253, .92);
             backdrop-filter: blur(12px);
             min-height: var(--nav-height);
-            box-shadow: 0 1px 0 rgba(23, 37, 43, .06);
+            box-shadow: 0 1px 0 rgba(19, 43, 69, .06);
         }
 
         .brand-mark {
@@ -80,7 +81,7 @@
             height: 34px;
             display: inline-grid;
             place-items: center;
-            background: var(--coral);
+            background: var(--accent);
             color: #fff;
             border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 2px;
             font-size: 1.15rem;
@@ -92,7 +93,7 @@
         }
 
         .navbar-toggler {
-            border-color: var(--line);
+            border-color: var(--control-line);
             padding: .5rem .65rem;
         }
 
@@ -123,7 +124,7 @@
         }
 
         .nav-link:hover {
-            color: var(--coral-dark);
+            color: var(--accent-strong);
         }
 
         .btn {
@@ -138,15 +139,15 @@
             transform: translateY(-2px);
         }
 
-        .btn-coral {
-            background: var(--coral);
-            border-color: var(--coral);
+        .btn-primary-tech {
+            background: var(--accent);
+            border-color: var(--accent);
             color: #fff;
         }
 
-        .btn-coral:hover {
-            background: var(--coral-dark);
-            border-color: var(--coral-dark);
+        .btn-primary-tech:hover {
+            background: var(--accent-strong);
+            border-color: var(--accent-strong);
             color: #fff;
         }
 
@@ -161,7 +162,7 @@
         }
 
         .eyebrow {
-            color: var(--coral-dark);
+            color: var(--accent-strong);
             font-size: .74rem;
             font-weight: 800;
             letter-spacing: .12em;
@@ -181,7 +182,12 @@
             padding: calc(var(--nav-height) + 4.8rem) 0 4.5rem;
             overflow: hidden;
             position: relative;
-            background: #fff;
+            background-color: #fff;
+            background-image:
+                linear-gradient(rgba(29, 95, 191, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(29, 95, 191, .035) 1px, transparent 1px),
+                linear-gradient(115deg, #fff 12%, #f5faff 65%, #eaf7fc 100%);
+            background-size: 36px 36px, 36px 36px, auto;
             border-bottom: 1px solid var(--line);
         }
 
@@ -194,7 +200,7 @@
             bottom: 30px;
             border: 1px solid var(--line);
             border-radius: 50%;
-            box-shadow: 0 0 0 18px rgba(223, 231, 223, .42), 0 0 0 36px rgba(223, 231, 223, .2);
+            box-shadow: 0 0 0 18px rgba(29, 95, 191, .08), 0 0 0 36px rgba(11, 135, 168, .05);
             pointer-events: none;
         }
 
@@ -223,7 +229,7 @@
             height: 330px;
             right: 5%;
             top: 5%;
-            background: var(--mint);
+            background: var(--cyan-soft);
             border-radius: 48% 52% 45% 55%;
             transform: rotate(-18deg);
         }
@@ -236,7 +242,7 @@
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 14px;
-            box-shadow: 0 25px 70px rgba(23, 37, 43, .12);
+            box-shadow: 0 25px 70px rgba(19, 43, 69, .12);
             transform: rotate(3deg);
             overflow: hidden;
         }
@@ -269,20 +275,20 @@
 
         .side {
             padding: 21px 13px;
-            background: #f5f8f5;
+            background: #f2f7fc;
             border-right: 1px solid var(--line);
         }
 
         .side-line {
             height: 8px;
             border-radius: 2px;
-            background: #d6e2d8;
+            background: #d3e2f0;
             margin-bottom: 15px;
         }
 
         .side-line.active {
             width: 80%;
-            background: var(--coral);
+            background: var(--accent);
         }
 
         .canvas {
@@ -320,13 +326,13 @@
         .chart i {
             display: block;
             width: 12%;
-            background: var(--mint);
+            background: var(--cyan-soft);
             border-radius: 3px 3px 0 0;
         }
 
         .chart i:nth-child(2),
         .chart i:nth-child(5) {
-            background: var(--coral);
+            background: var(--accent);
         }
 
         .chart i:nth-child(1) {
@@ -379,10 +385,10 @@
             position: absolute;
             left: 0;
             bottom: 6%;
-            background: var(--yellow);
+            background: var(--blue-soft);
             padding: 15px 17px;
             border-radius: 7px;
-            box-shadow: 0 14px 30px rgba(23, 37, 43, .1);
+            box-shadow: 0 14px 30px rgba(19, 43, 69, .1);
             transform: rotate(-5deg);
             font-size: .76rem;
             font-weight: 800;
@@ -414,7 +420,7 @@
         }
 
         .soft-band {
-            background: var(--sage);
+            background: #edf5fc;
         }
 
         .solution-card {
@@ -426,13 +432,13 @@
 
         .solution-card:hover {
             transform: translateY(-5px);
-            border-color: var(--coral);
+            border-color: var(--accent);
             background: rgba(255, 255, 255, .66);
-            box-shadow: 0 16px 30px rgba(23, 37, 43, .07);
+            box-shadow: 0 16px 30px rgba(19, 43, 69, .07);
         }
 
         .solution-card i {
-            color: var(--coral);
+            color: var(--accent);
             font-size: 1.6rem;
         }
 
@@ -451,7 +457,7 @@
         }
 
         .story-line {
-            border-left: 2px solid var(--coral);
+            border-left: 2px solid var(--accent);
             padding-left: 2rem;
         }
 
@@ -472,20 +478,20 @@
         }
 
         .benefit h3 span {
-            color: var(--coral);
+            color: var(--accent);
             font-family: var(--font-data);
             margin-right: .7rem;
             font-weight: 400;
         }
 
         .step {
-            border-top: 1px solid rgba(23, 37, 43, .2);
+            border-top: 1px solid rgba(19, 43, 69, .2);
             padding-top: 1.5rem;
             height: 100%;
         }
 
         .step-number {
-            color: var(--coral-dark);
+            color: var(--accent-strong);
             font: 500 1rem 'DM Mono', monospace;
         }
 
@@ -502,7 +508,7 @@
         }
 
         .cta-band {
-            background: var(--ink);
+            background: linear-gradient(120deg, #102a46, #173f6a);
             color: #fff;
             padding: 5.5rem 0;
             position: relative;
@@ -514,7 +520,7 @@
             position: absolute;
             right: 7%;
             top: 50%;
-            color: rgba(245, 217, 139, .18);
+            color: rgba(80, 197, 223, .2);
             font: 800 clamp(9rem, 22vw, 19rem)/.7 var(--font-body);
             transform: translateY(-50%);
             pointer-events: none;
@@ -531,7 +537,7 @@
         }
 
         .cta-band p {
-            color: #adbdbe;
+            color: #b4c6d9;
             max-width: 500px;
             line-height: 1.8;
             position: relative;
@@ -544,7 +550,7 @@
 
         .form-control,
         .form-select {
-            border: 1px solid var(--line);
+            border: 1px solid var(--control-line);
             border-radius: var(--radius-sm);
             padding: .82rem .9rem;
             background: var(--paper);
@@ -552,8 +558,8 @@
 
         .form-control:focus,
         .form-select:focus {
-            border-color: var(--coral);
-            box-shadow: 0 0 0 3px rgba(185, 71, 49, .16);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 95, 191, .18);
             background: var(--surface);
         }
 
@@ -563,7 +569,7 @@
         }
 
         :focus-visible {
-            outline: 3px solid var(--yellow);
+            outline: 3px solid var(--cyan);
             outline-offset: 3px;
         }
 
@@ -579,7 +585,7 @@
         }
 
         footer a {
-            color: #adbdbe;
+            color: #b4c6d9;
             text-decoration: none;
         }
 
@@ -685,7 +691,7 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                     <li class="nav-item"><a class="nav-link" href="#soluciones">Soluciones</a></li>
                     <li class="nav-item"><a class="nav-link" href="#proceso">Cómo trabajamos</a></li>
-                    <li class="nav-item"><a class="btn btn-coral ms-lg-2" href="#contacto">Solicita una consulta</a>
+                    <li class="nav-item"><a class="btn btn-primary-tech ms-lg-2" href="#contacto">Solicita una consulta</a>
                     </li>
                 </ul>
             </div>
@@ -698,10 +704,10 @@
                 <div class="row align-items-center g-5">
                     <div class="col-lg-7 hero-copy">
                         <h1 class="display-title mb-4">Convertimos tus ideas en soluciones de software<span
-                                style="color: var(--coral);">.</span></h1>
+                                style="color: var(--accent);">.</span></h1>
                         <p class="mb-4">Desarrollamos herramientas digitales a medida para ayudarte a resolver
                             problemas, mejorar procesos y hacer crecer tu proyecto.</p>
-                        <a class="btn btn-coral" href="#contacto">Solicitar una consulta gratuita <i
+                        <a class="btn btn-primary-tech" href="#contacto">Solicitar una consulta gratuita <i
                                 class="bi bi-arrow-up-right ms-2"></i></a>
                     </div>
                     <div class="col-lg-5 hero-stage" aria-label="Vista previa de un panel digital">
@@ -911,7 +917,7 @@
                         <p class="mt-4 mb-0">Solo necesitas explicar qué quieres lograr. Tú tienes el problema o la
                             idea. Nosotros desarrollamos la herramienta.</p>
                     </div>
-                    <div class="col-lg-4 text-lg-end"><a class="btn btn-coral" href="#contacto">Quiero contar mi idea <i
+                    <div class="col-lg-4 text-lg-end"><a class="btn btn-primary-tech" href="#contacto">Quiero contar mi idea <i
                                 class="bi bi-arrow-up-right ms-2"></i></a></div>
                 </div>
             </div>
@@ -959,7 +965,7 @@
                                     <textarea class="form-control" id="mensaje" name="message" rows="4" placeholder="Cuéntanos qué quieres lograr..."></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-coral" type="submit">Enviar consulta <i class="bi bi-send ms-2"></i>
+                                    <button class="btn btn-primary-tech" type="submit">Enviar consulta <i class="bi bi-send ms-2"></i>
                                     </button>
                                 </div>
                             </div>
@@ -974,7 +980,7 @@
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><a
                 class="d-flex align-items-center gap-2 text-white" href="#inicio"><span class="brand-mark"><i
                         class="bi bi-braces"></i></span><span class="brand-name">Rincón Software</span></a>
-            <div class="mono" style="font-size:.7rem;color:#adbdbe;">IDEAS CLARAS / SOFTWARE ÚTIL / 2026</div>
+            <div class="mono" style="font-size:.7rem;color:#b4c6d9;">IDEAS CLARAS / SOFTWARE ÚTIL / 2026</div>
         </div>
     </footer>
 
