@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1d5fbf"/>
-  <path d="M25 16c-5 0-7 3-7 8v5c0 4-2 6-6 6 4 0 6 2 6 6v5c0 5 2 8 7 8M39 16c5 0 7 3 7 8v5c0 4 2 6 6 6-4 0-6 2-6 6v5c0 5-2 8-7 8" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-  <circle cx="32" cy="32" r="3" fill="#67e9ff"/>
+  <title>Rincón Software</title>
+  <rect width="64" height="64" fill="#102d60"/>
+  <image href="logo.png" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet"/>
 </svg>

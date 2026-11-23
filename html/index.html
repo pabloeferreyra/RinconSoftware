@@ -87,14 +87,16 @@
         }
 
         .brand-mark {
-            width: 34px;
-            height: 34px;
+            width: 42px;
+            height: 42px;
             display: inline-grid;
             place-items: center;
-            background: var(--accent);
-            color: #fff;
-            border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 2px;
-            font-size: 1.15rem;
+            color: #07182b;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: -.12em;
+            text-indent: -.08em;
         }
 
         .brand-name {
@@ -197,10 +199,20 @@
             background-image:
                 linear-gradient(rgba(103, 233, 255, .075) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(103, 233, 255, .075) 1px, transparent 1px),
-                radial-gradient(circle at 76% 45%, rgba(12, 144, 191, .24), transparent 31%),
-                linear-gradient(115deg, #061426 8%, #0a2037 62%, #0b3049 100%);
+                radial-gradient(circle at 78% 42%, rgba(29, 155, 211, .38), transparent 28%),
+                linear-gradient(118deg, #061426 8%, #0a2037 58%, #0b4d79 100%);
             background-size: 36px 36px, 36px 36px, auto, auto;
             border-bottom: 1px solid rgba(103, 233, 255, .24);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, transparent 0 68%, rgba(41, 193, 235, .12) 68% 78%, transparent 78%),
+                linear-gradient(165deg, transparent 0 72%, rgba(103, 233, 255, .07) 72% 74%, transparent 74%);
+            pointer-events: none;
         }
 
         .hero::after {
@@ -273,13 +285,25 @@
             right: 2%;
             top: 17%;
             width: min(450px, 94%);
-            background: rgba(8, 27, 46, .88);
-            border: 1px solid rgba(103, 233, 255, .42);
-            border-radius: 14px;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, .38), 0 0 42px rgba(44, 197, 239, .16);
+            background: linear-gradient(145deg, rgba(8, 27, 46, .94), rgba(13, 62, 94, .94));
+            border: 1px solid rgba(103, 233, 255, .5);
+            border-radius: 10px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .42), 0 0 42px rgba(44, 197, 239, .18);
             backdrop-filter: blur(12px);
-            transform: rotate(3deg);
+            transform: perspective(900px) rotateY(-7deg) rotateZ(2deg);
             overflow: hidden;
+        }
+
+        .blueprint::after {
+            content: '';
+            position: absolute;
+            width: 75%;
+            height: 14px;
+            left: 12.5%;
+            bottom: -18px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .5);
+            filter: blur(7px);
         }
 
         .blueprint-top {
@@ -471,16 +495,14 @@
 
         .solution-card {
             height: 100%;
-            padding: 1.5rem;
-            border-top: 2px solid var(--ink);
-            transition: transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+            padding: 1.7rem 1.25rem 1.6rem;
+            border: 0;
+            border-right: 1px solid var(--line);
+            transition: background-color .25s ease, color .25s ease;
         }
 
         .solution-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            background: rgba(255, 255, 255, .66);
-            box-shadow: 0 0 0 1px rgba(29, 95, 191, .12), 0 16px 30px rgba(19, 43, 69, .1);
+            background: #fff;
         }
 
         .solution-card i {
@@ -699,6 +721,11 @@
                 top: 28%;
                 font-size: 10rem;
             }
+
+            .solution-card {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -728,8 +755,8 @@
 <body>
     <nav class="navbar navbar-expand-lg fixed-top border-bottom border-light-subtle" aria-label="Navegación principal">
         <div class="container py-2">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio"><span class="brand-mark"><i
-                        class="bi bi-braces"></i></span><span class="brand-name">Rincón Software</span></a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio"><img class="brand-mark"
+                    aria-hidden="true"class="brand-mark" src="logo.png" alt="Rincón Software logo"><span class="brand-name">Rincón Software</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú"><span
                     class="navbar-toggler-icon"></span></button>
@@ -986,11 +1013,11 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label" for="name">Nombre</label>
-                                    <input class="form-control" id="name" name="name" type="text" placeholder="Tu nombre" required>
+                                    <input class="form-control" id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label" for="email">Correo electrónico</label>
-                                    <input class="form-control" id="email" name="email type="email" placeholder="tu@email.com" required>
+                                    <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label" for="phone">Teléfono <span class="fw-normal text-secondary">(opcional)</span></label>
@@ -1024,8 +1051,7 @@
 
     <footer class="py-4">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><a
-                class="d-flex align-items-center gap-2 text-white" href="#inicio"><span class="brand-mark"><i
-                        class="bi bi-braces"></i></span><span class="brand-name">Rincón Software</span></a>
+                class="d-flex align-items-center gap-2 text-white" href="#inicio"><img class="brand-mark" src="logo.png" alt="Rincón Software logo"><span class="brand-name">Rincón Software</span></a>
             <div class="mono" style="font-size:.7rem;color:#b4c6d9;">IDEAS CLARAS / SOFTWARE ÚTIL / 2026</div>
         </div>
     </footer>
