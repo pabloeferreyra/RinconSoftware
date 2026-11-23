@@ -29,6 +29,8 @@
             --cyan: #0b87a8;
             --cyan-soft: #dff4fa;
             --blue-soft: #eaf3fc;
+            --night: #07182b;
+            --neon: #67e9ff;
             --font-body: 'Manrope', sans-serif;
             --font-data: 'DM Mono', monospace;
             --radius-sm: 5px;
@@ -70,10 +72,18 @@
         }
 
         .navbar {
-            background: rgba(245, 249, 253, .92);
+            background: rgba(7, 24, 43, .94);
             backdrop-filter: blur(12px);
             min-height: var(--nav-height);
-            box-shadow: 0 1px 0 rgba(19, 43, 69, .06);
+            box-shadow: 0 1px 0 rgba(103, 233, 255, .18);
+        }
+
+        .navbar .navbar-brand {
+            color: #f2f8ff;
+        }
+
+        .navbar .nav-link {
+            color: #b4c9dd;
         }
 
         .brand-mark {
@@ -101,8 +111,8 @@
             width: 1.15em;
             height: 1.15em;
             background-image: none;
-            border-top: 2px solid var(--ink);
-            border-bottom: 2px solid var(--ink);
+            border-top: 2px solid #d8f6ff;
+            border-bottom: 2px solid #d8f6ff;
             position: relative;
         }
 
@@ -112,7 +122,7 @@
             top: 50%;
             left: 0;
             width: 100%;
-            border-top: 2px solid var(--ink);
+            border-top: 2px solid #d8f6ff;
             transform: translateY(-50%);
         }
 
@@ -124,7 +134,7 @@
         }
 
         .nav-link:hover {
-            color: var(--accent-strong);
+            color: var(--neon);
         }
 
         .btn {
@@ -143,6 +153,7 @@
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
+            box-shadow: 0 0 20px rgba(29, 95, 191, .22);
         }
 
         .btn-primary-tech:hover {
@@ -182,13 +193,14 @@
             padding: calc(var(--nav-height) + 4.8rem) 0 4.5rem;
             overflow: hidden;
             position: relative;
-            background-color: #fff;
+            background-color: var(--night);
             background-image:
-                linear-gradient(rgba(29, 95, 191, .035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(29, 95, 191, .035) 1px, transparent 1px),
-                linear-gradient(115deg, #fff 12%, #f5faff 65%, #eaf7fc 100%);
-            background-size: 36px 36px, 36px 36px, auto;
-            border-bottom: 1px solid var(--line);
+                linear-gradient(rgba(103, 233, 255, .075) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(103, 233, 255, .075) 1px, transparent 1px),
+                radial-gradient(circle at 76% 45%, rgba(12, 144, 191, .24), transparent 31%),
+                linear-gradient(115deg, #061426 8%, #0a2037 62%, #0b3049 100%);
+            background-size: 36px 36px, 36px 36px, auto, auto;
+            border-bottom: 1px solid rgba(103, 233, 255, .24);
         }
 
         .hero::after {
@@ -198,9 +210,9 @@
             height: 140px;
             left: -74px;
             bottom: 30px;
-            border: 1px solid var(--line);
+            border: 1px solid rgba(103, 233, 255, .5);
             border-radius: 50%;
-            box-shadow: 0 0 0 18px rgba(29, 95, 191, .08), 0 0 0 36px rgba(11, 135, 168, .05);
+            box-shadow: 0 0 0 18px rgba(103, 233, 255, .09), 0 0 0 36px rgba(11, 135, 168, .06), 0 0 34px rgba(103, 233, 255, .2);
             pointer-events: none;
         }
 
@@ -209,11 +221,33 @@
             z-index: 1;
         }
 
+        .hero .display-title {
+            color: #f1f8ff;
+        }
+
+        .hero-accent {
+            color: var(--neon);
+            text-shadow: 0 0 24px rgba(103, 233, 255, .42);
+        }
+
         .hero-copy p {
             max-width: 600px;
-            color: var(--muted);
+            color: #b9cee0;
             font-size: 1.12rem;
             line-height: 1.7;
+        }
+
+        .hero .btn-primary-tech {
+            background: var(--neon);
+            border-color: var(--neon);
+            color: var(--night);
+            box-shadow: 0 0 28px rgba(103, 233, 255, .28);
+        }
+
+        .hero .btn-primary-tech:hover {
+            background: #b8f5ff;
+            border-color: #b8f5ff;
+            color: var(--night);
         }
 
         .hero-stage {
@@ -229,7 +263,7 @@
             height: 330px;
             right: 5%;
             top: 5%;
-            background: var(--cyan-soft);
+            background: radial-gradient(circle, rgba(38, 195, 239, .32), rgba(38, 195, 239, .08) 58%, transparent 72%);
             border-radius: 48% 52% 45% 55%;
             transform: rotate(-18deg);
         }
@@ -239,17 +273,18 @@
             right: 2%;
             top: 17%;
             width: min(450px, 94%);
-            background: var(--surface);
-            border: 1px solid var(--line);
+            background: rgba(8, 27, 46, .88);
+            border: 1px solid rgba(103, 233, 255, .42);
             border-radius: 14px;
-            box-shadow: 0 25px 70px rgba(19, 43, 69, .12);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .38), 0 0 42px rgba(44, 197, 239, .16);
+            backdrop-filter: blur(12px);
             transform: rotate(3deg);
             overflow: hidden;
         }
 
         .blueprint-top {
             padding: 13px 16px;
-            border-bottom: 1px solid var(--line);
+            border-bottom: 1px solid rgba(103, 233, 255, .2);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -264,7 +299,12 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--line);
+            background: #35536b;
+        }
+
+        .dots span:last-child {
+            background: var(--neon);
+            box-shadow: 0 0 8px rgba(103, 233, 255, .8);
         }
 
         .blueprint-body {
@@ -275,20 +315,21 @@
 
         .side {
             padding: 21px 13px;
-            background: #f2f7fc;
-            border-right: 1px solid var(--line);
+            background: rgba(4, 18, 32, .62);
+            border-right: 1px solid rgba(103, 233, 255, .16);
         }
 
         .side-line {
             height: 8px;
             border-radius: 2px;
-            background: #d3e2f0;
+            background: #1b3851;
             margin-bottom: 15px;
         }
 
         .side-line.active {
             width: 80%;
-            background: var(--accent);
+            background: var(--neon);
+            box-shadow: 0 0 12px rgba(103, 233, 255, .28);
         }
 
         .canvas {
@@ -305,13 +346,13 @@
         .bar {
             height: 7px;
             border-radius: 4px;
-            background: var(--ink);
+            background: #e4f5ff;
             width: 38%;
         }
 
         .bar.small {
             width: 20%;
-            background: var(--line);
+            background: #24445e;
         }
 
         .chart {
@@ -326,13 +367,14 @@
         .chart i {
             display: block;
             width: 12%;
-            background: var(--cyan-soft);
+            background: #15405b;
             border-radius: 3px 3px 0 0;
         }
 
         .chart i:nth-child(2),
         .chart i:nth-child(5) {
-            background: var(--accent);
+            background: #38d7f5;
+            box-shadow: 0 0 14px rgba(56, 215, 245, .3);
         }
 
         .chart i:nth-child(1) {
@@ -365,30 +407,34 @@
         }
 
         .stat {
-            border: 1px solid var(--line);
+            border: 1px solid rgba(103, 233, 255, .2);
             border-radius: 7px;
             padding: 11px;
             flex: 1;
+            background: rgba(255, 255, 255, .025);
         }
 
         .stat strong {
             display: block;
             font-size: 1.25rem;
+            color: #f1f8ff;
         }
 
         .stat small {
-            color: var(--muted);
-            font-size: .64rem;
+            color: #a9c2d7;
+            font-size: .75rem;
         }
 
         .floating-note {
             position: absolute;
             left: 0;
             bottom: 6%;
-            background: var(--blue-soft);
+            background: rgba(11, 32, 53, .96);
+            border: 1px solid rgba(103, 233, 255, .42);
+            color: #e7f7ff;
             padding: 15px 17px;
             border-radius: 7px;
-            box-shadow: 0 14px 30px rgba(19, 43, 69, .1);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .3), 0 0 22px rgba(38, 195, 239, .16);
             transform: rotate(-5deg);
             font-size: .76rem;
             font-weight: 800;
@@ -434,7 +480,7 @@
             transform: translateY(-5px);
             border-color: var(--accent);
             background: rgba(255, 255, 255, .66);
-            box-shadow: 0 16px 30px rgba(19, 43, 69, .07);
+            box-shadow: 0 0 0 1px rgba(29, 95, 191, .12), 0 16px 30px rgba(19, 43, 69, .1);
         }
 
         .solution-card i {
@@ -508,7 +554,7 @@
         }
 
         .cta-band {
-            background: linear-gradient(120deg, #102a46, #173f6a);
+            background: radial-gradient(circle at 85% 50%, rgba(21, 148, 193, .2), transparent 32%), linear-gradient(120deg, #061426, #102e4c);
             color: #fff;
             padding: 5.5rem 0;
             position: relative;
@@ -704,7 +750,7 @@
                 <div class="row align-items-center g-5">
                     <div class="col-lg-7 hero-copy">
                         <h1 class="display-title mb-4">Convertimos tus ideas en soluciones de software<span
-                                style="color: var(--accent);">.</span></h1>
+                                class="hero-accent">.</span></h1>
                         <p class="mb-4">Desarrollamos herramientas digitales a medida para ayudarte a resolver
                             problemas, mejorar procesos y hacer crecer tu proyecto.</p>
                         <a class="btn btn-primary-tech" href="#contacto">Solicitar una consulta gratuita <i
@@ -714,7 +760,7 @@
                         <div class="blueprint">
                             <div class="blueprint-top">
                                 <div class="dots"><span></span><span></span><span></span></div><span class="mono"
-                                    style="font-size:.7rem;color:var(--muted);">PROJECT / 01</span>
+                                    style="font-size:.75rem;color:#a9c2d7;">PROJECT / 01</span>
                             </div>
                             <div class="blueprint-body">
                                 <div class="side">
