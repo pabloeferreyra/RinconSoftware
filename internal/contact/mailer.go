@@ -8,6 +8,7 @@ import (
 	"net/smtp"
 	"os"
 	"strings"
+	"time"
 )
 
 func sendEmail(req Request) error {
@@ -32,6 +33,8 @@ func sendEmail(req Request) error {
 	message.WriteString("From: " + from + "\r\n")
 	message.WriteString("To: " + to + "\r\n")
 	message.WriteString("Reply-To: " + req.Email + "\r\n")
+	message.WriteString("Date: " + time.Now().Format(time.RFC1123Z) + "\r\n")
+	message.WriteString("Message-ID: <" + generateMessageID() + ">\r\n")
 	message.WriteString("Subject: " + subject + "\r\n")
 	message.WriteString("MIME-Version: 1.0\r\n")
 	message.WriteString("Content-Type: text/plain; charset=UTF-8\r\n")
@@ -111,4 +114,12 @@ func getEnv(key, fallback string) string {
 		return fallback
 	}
 	return value
+}
+
+func generateMessageID() string {
+	return fmt.Sprintf(
+		"%d.%s@rinconsoftware.cloud",
+		time.Now().UnixNano(),
+		"contact",
+	)
 }
