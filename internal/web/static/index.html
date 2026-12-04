@@ -1009,37 +1009,85 @@
                             asesoramiento <i class="bi bi-envelope ms-2"></i></a>
                     </div>
                     <div class="col-lg-6 offset-lg-1">
+
                         <form id="contactForm">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label" for="name">Nombre</label>
-                                    <input class="form-control" id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+                                    <input
+                                        class="form-control"
+                                        id="name"
+                                        name="name"
+                                        type="text"
+                                        autocomplete="name"
+                                        placeholder="Tu nombre"
+                                        required>
                                 </div>
+
                                 <div class="col-md-6">
                                     <label class="form-label" for="email">Correo electrónico</label>
-                                    <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
+                                    <input
+                                        class="form-control"
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        autocomplete="email"
+                                        placeholder="tu@email.com"
+                                        required>
                                 </div>
+
                                 <div class="col-md-6">
-                                    <label class="form-label" for="phone">Teléfono <span class="fw-normal text-secondary">(opcional)</span></label>
-                                    <input class="form-control" id="phone" name="phone" type="tel" placeholder="+54 000 000 0000">
+                                    <label class="form-label" for="phone">
+                                        Teléfono
+                                        <span class="fw-normal text-secondary">(opcional)</span>
+                                    </label>
+                                    <input
+                                        class="form-control"
+                                        id="phone"
+                                        name="phone"
+                                        type="tel"
+                                        placeholder="+54 000 000 0000">
                                 </div>
+
                                 <div class="col-md-6">
                                     <label class="form-label" for="tipo">¿Qué solución buscas?</label>
                                     <select class="form-select" id="tipo" name="tipo">
-                                        <option selected>Selecciona una opción</option>
-                                        <option>Aplicación web o móvil</option>
-                                        <option>Automatización</option>
-                                        <option>Sistema de gestión</option>
-                                        <option>Otra solución</option>
+                                        <option value="" selected>Selecciona una opción</option>
+                                        <option value="Aplicación web o móvil">Aplicación web o móvil</option>
+                                        <option value="Automatización">Automatización</option>
+                                        <option value="Sistema de gestión">Sistema de gestión</option>
+                                        <option value="Otra solución">Otra solución</option>
                                     </select>
                                 </div>
+
                                 <div class="col-12">
-                                    <label class="form-label" for="mensaje">Describe brevemente tu idea o problema</label>
-                                    <textarea class="form-control" id="mensaje" name="message" rows="4" placeholder="Cuéntanos qué quieres lograr..."></textarea>
+                                    <label class="form-label" for="mensaje">
+                                        Describe brevemente tu idea o problema
+                                    </label>
+                                    <textarea
+                                        class="form-control"
+                                        id="mensaje"
+                                        name="message"
+                                        rows="4"
+                                        placeholder="Cuéntanos qué quieres lograr..."
+                                        required></textarea>
                                 </div>
+
                                 <div class="col-12">
-                                    <button class="btn btn-primary-tech" type="submit">Enviar consulta <i class="bi bi-send ms-2"></i>
+                                    <button
+                                        class="btn btn-primary-tech"
+                                        id="contactSubmit"
+                                        type="submit">
+                                        Enviar consulta
+                                        <i class="bi bi-send ms-2"></i>
                                     </button>
+
+                                    <div
+                                        id="contactFeedback"
+                                        class="alert d-none mt-3 mb-0"
+                                        role="status"
+                                        aria-live="polite">
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -1057,20 +1105,37 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
     document.addEventListener("DOMContentLoaded", () => {
         const form = document.getElementById("contactForm");
+        const button = document.getElementById("contactSubmit");
+        const feedback = document.getElementById("contactFeedback");
 
-        if (!form) return;
+        if (!form || !button || !feedback) return;
+
+        const originalButtonHTML = button.innerHTML;
+
+        function showFeedback(message, type) {
+            const icon = type === "success"
+                ? "bi-check-circle-fill"
+                : "bi-exclamation-circle-fill";
+
+            feedback.className = `alert alert-${type} mt-3 mb-0 d-flex align-items-center gap-2`;
+            feedback.innerHTML = `<i class="bi ${icon}"></i><span></span>`;
+            feedback.querySelector("span").textContent = message;
+        }
 
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            const submitButton = form.querySelector('[type="submit"]');
-
-            if (submitButton) {
-                submitButton.disabled = true;
-            }
+            feedback.classList.add("d-none");
+            button.disabled = true;
+            button.innerHTML = `
+                Enviando...
+                <span class="spinner-border spinner-border-sm ms-2"
+                      aria-hidden="true"></span>
+            `;
 
             try {
                 const formData = new FormData(form);
@@ -1080,30 +1145,56 @@
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify(Object.fromEntries(formData.entries()))
+                    body: JSON.stringify(
+                        Object.fromEntries(formData.entries())
+                    )
                 });
 
-                if (!response.ok) {
-                    throw new Error("No se pudo enviar el mensaje.");
+                const responseText = await response.text();
+
+                let result = {};
+
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    result.message = responseText;
                 }
 
-                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "No se pudo enviar el mensaje."
+                    );
+                }
 
-                alert(result.message);
                 form.reset();
 
+                showFeedback(
+                    result.message || "¡Mensaje enviado correctamente! Nos pondremos en contacto contigo pronto.",
+                    "success"
+                );
+
             } catch (error) {
-                alert("Ocurrió un error al enviar el mensaje. Intentá nuevamente.");
-                console.error(error);
+                console.error("Error enviando consulta:", error);
+
+                showFeedback(
+                    error.message || "Ocurrió un error al enviar el mensaje. Intentá nuevamente.",
+                    "danger"
+                );
 
             } finally {
-                if (submitButton) {
-                    submitButton.disabled = false;
-                }
+                button.disabled = false;
+                button.innerHTML = originalButtonHTML;
+            }
+        });
+
+        form.addEventListener("input", () => {
+            if (!feedback.classList.contains("d-none")) {
+                feedback.classList.add("d-none");
             }
         });
     });
     </script>
+
 </body>
 
 </html>
