@@ -1,8 +1,8 @@
-
 package contact
 
 import (
 	"bytes"
+	"crypto/tls"
 	"fmt"
 	"mime"
 	"net/smtp"
@@ -54,13 +54,55 @@ func sendEmail(req Request) error {
 
 	auth := smtp.PlainAuth("", username, password, host)
 
-	return smtp.SendMail(
-		host+":"+port,
-		auth,
-		from,
-		[]string{to},
-		message.Bytes(),
-	)
+	client, err := smtp.Dial(host + ":" + port)
+	if err != nil {
+		return fmt.Errorf("conectando al SMTP: %w", err)
+	}
+	defer client.Close()
+
+	tlsConfig := &tls.Config{
+		ServerName: getEnv(
+			"SMTP_TLS_SERVER_NAME",
+			"mail.rinconsoftware.cloud",
+		),
+		MinVersion: tls.VersionTLS12,
+	}
+
+	if err := client.StartTLS(tlsConfig); err != nil {
+		return fmt.Errorf("iniciando STARTTLS: %w", err)
+	}
+
+	if err := client.Auth(auth); err != nil {
+		return fmt.Errorf("autenticando SMTP: %w", err)
+	}
+
+	if err := client.Mail(from); err != nil {
+		return fmt.Errorf("estableciendo remitente: %w", err)
+	}
+
+	if err := client.Rcpt(to); err != nil {
+		return fmt.Errorf("estableciendo destinatario: %w", err)
+	}
+
+	writer, err := client.Data()
+	if err != nil {
+		return fmt.Errorf("iniciando mensaje: %w", err)
+	}
+
+	if _, err := writer.Write(message.Bytes()); err != nil {
+		writer.Close()
+		return fmt.Errorf("escribiendo mensaje: %w", err)
+	}
+
+	if err := writer.Close(); err != nil {
+		return fmt.Errorf("finalizando mensaje: %w", err)
+	}
+
+	if err := client.Quit(); err != nil {
+		return fmt.Errorf("cerrando sesión SMTP: %w", err)
+	}
+
+	return nil
 }
 
 func getEnv(key, fallback string) string {
