@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://rinconsoftware.cloud/sitemap.xml
+Sitemap: https://rinconsoftware.cloud/Turnero/sitemap.xml  
